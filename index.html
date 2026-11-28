@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messetek – Trade Fair Technical Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, engineering office that speaks three languages.
+   IDEA: a stand-builder's technical drawing — the isometric plan the venue approves.
+   PICTURE: white-line isometric stand on a cobalt sheet: walls, truss, hanging points, extinguisher, dimensions, callouts.
+   COLOUR and TYPE: cobalt drawing sheet, white paper, fire-sign red accent; Archivo headings, IBM Plex Sans + Noto Sans SC body.
+   LAYOUT: sticky bar with language switch, full-bleed cobalt hero, services grid, audience, 4-step process, rules table, contact form, cobalt footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#e9ecf2);--mut:light-dark(#545b67,#9ba4b3);--line:light-dark(#e2e5ea,#262b35);--card:light-dark(#f4f6f9,#151a23);--blue:#1f3ad6;--red:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:Archivo,"Noto Sans SC",sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lede{color:var(--mut);max-width:62ch;margin:14px 0 0}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px Archivo,sans-serif;letter-spacing:-.02em}
+.logo b{color:var(--blue)}
+:root[data-theme=dark] .logo b{color:#7d90ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo b{color:#7d90ff}}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mut);font-weight:500}
+nav a:hover{color:var(--ink);background:var(--card)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.lang button{font:600 14px "IBM Plex Sans","Noto Sans SC",sans-serif;border:0;background:none;color:var(--mut);min-width:44px;min-height:38px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:760px){nav{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.015em}
+.hero p{font-size:17px;opacity:.9;max-width:52ch;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#e63c10}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;opacity:.9}
+.facts span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin-right:8px;vertical-align:1px}
+.fig{position:relative;aspect-ratio:560/480;width:100%}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-width:620px}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:36px}
+.svc{background:var(--card);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.svc .ic{width:44px;height:44px;border-radius:10px;background:var(--blue);display:grid;place-items:center;margin-bottom:6px}
+.svc p{margin:0;color:var(--mut)}
+.svc ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.svc li{padding-left:20px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--red)}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0;margin-top:32px;border-top:2px solid var(--ink)}
+.aud div{padding:26px 28px 26px 0;border-bottom:1px solid var(--line)}
+.aud p{margin:10px 0 0;color:var(--mut);max-width:56ch}
+
+/* process */
+.proc{background:var(--card)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;counter-reset:s}
+.step{padding:0 22px 0 0;position:relative}
+.step .n{width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font:800 18px Archivo,sans-serif;color:var(--blue);background:var(--bg);position:relative;z-index:1}
+.step::after{content:"";position:absolute;top:22px;left:44px;right:0;border-top:2px dashed var(--line)}
+.step:last-child::after{display:none}
+.step h3{margin:18px 0 8px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.step{padding:0 0 0 64px}.step .n{position:absolute;left:0;top:-4px}.step h3{margin-top:0}.step::after{display:none}}
+
+/* rules */
+.rules{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 10px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;white-space:nowrap;padding-right:22px}
+td:last-child{color:var(--mut)}
+.area{background:var(--blue);color:#fff;border-radius:14px;padding:26px}
+.area ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.area li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:9px}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px "IBM Plex Sans","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:9px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+legend{font-size:14px;font-weight:500;padding:0 6px}
+fieldset label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:36px}
+fieldset input{width:20px;min-height:20px;accent-color:var(--blue)}
+.out{grid-column:1/-1;background:var(--card);border-left:4px solid var(--red);border-radius:10px;padding:18px;display:none}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.55 "IBM Plex Sans","Noto Sans SC",sans-serif;margin:12px 0}
+.mail{font-weight:600;font-size:20px;margin:18px 0 4px;color:var(--ink)}
+.small{font-size:13px;color:var(--mut)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.line{border-color:var(--line);color:var(--ink);background:var(--bg)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--blue);color:#fff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer .logo{color:#fff}footer .logo b{color:#fff;opacity:.7}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#top" aria-label="Messetek">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#1f3ad6"/><text x="15" y="20.5" text-anchor="middle" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15" letter-spacing="-.6">mt</text><rect x="8" y="23" width="14" height="2" rx="1" fill="#ff4a1c"/></svg>
+    <span>messe<b>tek</b></span></a>
+  <nav><a href="#services" data-i="nav_s">Services</a><a href="#process" data-i="nav_p">Process</a><a href="#rules" data-i="nav_r">Regulations</a><a href="#contact" data-i="nav_c">Contact</a></nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-l="en" aria-pressed="false">EN</button><button data-l="de" aria-pressed="false">DE</button><button data-l="zh" aria-pressed="false">中文</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1 data-i="h1">Technical support for trade fair stands in Germany</h1>
+    <p data-i="lead"></p>
+    <div class="btns"><a class="btn red" href="#contact" data-i="cta1">Request a consultation</a><a class="btn ghost" href="#services" data-i="cta2">See services</a></div>
+    <div class="facts"><span>English · Deutsch · 中文</span><span data-i="f2"></span><span data-i="f3"></span></div>
+  </div>
+  <div class="fig"><svg id="iso" viewBox="0 0 560 480" role="img" aria-label="Isometric drawing of a 120 m² double-deck exhibition stand with steel structure, suspended truss and sprinkler layout"></svg></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2 data-i="svc_h">What we do</h2>
+  <p class="lede" data-i="svc_p"></p>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 data-i="aud_h">Who we work with</h2>
+  <div class="aud" id="aud"></div>
+</div></section>
+
+<section class="band proc" id="process"><div class="wrap">
+  <h2 data-i="proc_h">How a project runs</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <h2 data-i="reg_h">The rules we work with</h2>
+  <p class="lede" data-i="reg_p"></p>
+  <div class="rules">
+    <table class="stack"><thead><tr><th data-i="th1">Regulation</th><th data-i="th2">What it covers</th></tr></thead><tbody id="std"></tbody></table>
+    <div class="area"><h3 data-i="area_h">Service area</h3><p style="margin:8px 0 0;opacity:.85" data-i="area_p"></p>
+      <ul><li>Berlin</li><li>Düsseldorf</li><li>Essen</li><li>Frankfurt</li><li>Hamburg</li><li>Hannover</li><li>Köln</li><li>Leipzig</li><li>München</li><li>Nürnberg</li><li>Stuttgart</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band contact proc" id="contact"><div class="wrap">
+  <div>
+    <h2 data-i="con_h">Tell us about your stand</h2>
+    <p class="lede" data-i="con_p"></p>
+    <p class="mail">info@messetek.de</p>
+    <p class="small" data-i="sample"></p>
+  </div>
+  <form id="f" novalidate>
+    <label><span data-i="l_name"></span><input id="f_name" autocomplete="name" required></label>
+    <label><span data-i="l_co"></span><input id="f_co" autocomplete="organization"></label>
+    <label><span data-i="l_role"></span><select id="f_role"></select></label>
+    <label><span data-i="l_size"></span><input id="f_size" inputmode="decimal"></label>
+    <label class="full"><span data-i="l_fair"></span><input id="f_fair"></label>
+    <fieldset class="full"><legend data-i="l_need"></legend><div id="needs" style="display:contents"></div></fieldset>
+    <label class="full"><span data-i="l_msg"></span><textarea id="f_msg"></textarea></label>
+    <div class="full"><button class="btn blue" type="submit" data-i="send">Prepare request</button></div>
+    <div class="out" id="out" aria-live="polite">
+      <strong data-i="out_h"></strong>
+      <div class="small"><span data-i="out_p"></span> info@messetek.de</div>
+      <pre id="txt"></pre>
+      <button class="btn line" type="button" id="copy" data-i="copy">Copy text</button>
+    </div>
+  </form>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:32px"><div class="wrap">
+  <span class="logo"><span>messe<b>tek</b></span></span>
+  <span data-i="foot"></span>
+  <span>Impressum · <span data-i="priv">Privacy</span> · © 2026 Messetek</span>
+</div></footer>
+
+<script>
+{
+const T={
+en:{nav_s:"Services",nav_p:"Process",nav_r:"Regulations",nav_c:"Contact",
+h1:"Technical support for trade fair stands in Germany",
+lead:"Messetek is a technical consultancy for exhibitors and stand builders. We handle stand registration, load calculations, fire safety design and on-site coordination – so your stand is approved, safe and ready on time.",
+cta1:"Request a consultation",cta2:"See services",f2:"All major German venues",f3:"From first plan to handover",
+cal_g:"Rigging · hanging loads",cal_r:"Steel structure · statics",cal_f:"Sprinklers · fire safety",cal_a:"Stand approval",dim:"m",
+svc_h:"What we do",svc_p:"Six technical services, booked individually or as one package from planning to dismantling.",
+svc:[["Stand registration & approval","We prepare and submit stand plans, technical drawings and documents to the venue's technical department and follow up on every query until approval.",["Plan check against venue guidelines","Submission and deadline tracking","Communication with the venue in German"]],
+["Load & structural calculations","Structural verification for stands, double-deck stands, truss and suspended loads, including coordination with check engineers (Prüfingenieure).",["Double-deck stand statics","Hanging point and rigging loads","Floor load checks"]],
+["Fire safety design","Material classes, escape routes, extinguishers, enclosed rooms, ceilings and sprinkler requirements.",["Material classes (DIN 4102 B1 / EN 13501-1)","Escape routes and exits","Sprinkler layout under upper floors and ceilings"]],
+["On-site coordination","Support during build-up and dismantling: venue inspections, contractors and services such as electrics, water and rigging.",["Attending the acceptance inspection","Contractor and service coordination","Problem solving during build-up"]],
+["Regulations & documentation","German regulations and venue rules explained, technical requirements translated, and complete document packs for international stand builders.",["Briefings on German rules","Technical translation EN / DE / ZH","Checklists and document packs"]],
+["Procurement guidance for technical items","Which rigging hardware, electrical products and certified materials are accepted at German venues – and where to source them. We check specifications and certificates before you buy or ship.",["Rigging: wire ropes, chains, shackles, hoists","Electrical: CE / VDE-compliant cables, distribution boxes, lighting","Certificates and test reports checked"]]],
+aud_h:"Who we work with",
+aud:[["Exhibitors","You have a stand design and a deadline. We check it against the venue's rules, prepare the paperwork and talk to the venue's technical department for you."],["Stand builders","Including international teams building in Germany for the first time. We bridge German regulations, language and local procedures."]],
+proc_h:"How a project runs",
+steps:[["Brief","Send us the floor plan, design drawings and fair details. We confirm scope, deadlines and a quote."],["Check","We review the design against the venue's technical guidelines and building rules and list what needs to change."],["Calculate & submit","Structural and fire safety documents are prepared, submitted to the venue and followed up until approval."],["Build & hand over","On site we coordinate build-up, services and the venue's acceptance inspection."]],
+reg_h:"The rules we work with",reg_p:"Every German venue publishes its own technical guidelines on top of federal and state regulations. We know where they differ.",th1:"Regulation",th2:"What it covers",
+std:[["Venue technical guidelines","Each venue's Technische Richtlinien: stand heights, double-deck stands, ceilings, deadlines."],["MVStättV / VStättVO","Model and state regulations for places of assembly, including escape routes."],["DIN 4102 · DIN EN 13501-1","Fire behaviour of building materials; stand materials usually need at least flame-retardant class."],["Eurocodes","Structural design basis for stand structures, double-deck stands and suspended loads."],["DGUV Vorschrift 17/18","Accident prevention rules for event technology and rigging."]],
+area_h:"Service area",area_p:"Trade fair venues across Germany, including:",
+con_h:"Tell us about your stand",con_p:"Send us the key facts and we will reply with a first assessment and a quote.",sample:"Sample contact address – replace with your own.",
+l_name:"Name",l_co:"Company",l_role:"You are",roles:["Exhibitor","Stand builder","Agency / other"],l_size:"Stand size (m²)",l_fair:"Trade fair and venue",l_need:"Services needed",l_msg:"Message",
+send:"Prepare request",out_h:"Your request is ready",out_p:"Copy it and send it to",copy:"Copy text",copied:"Copied",need_name:"Please enter your name.",
+foot:"Technical consulting for trade fair stands in Germany",priv:"Privacy"},
+
+de:{nav_s:"Leistungen",nav_p:"Ablauf",nav_r:"Vorschriften",nav_c:"Kontakt",
+h1:"Technische Beratung für Messestände in Deutschland",
+lead:"Messetek ist technischer Berater für Aussteller und Messebauer. Wir übernehmen Standanmeldung, Statik, Brandschutzplanung und Koordination vor Ort – damit Ihr Stand genehmigt, sicher und pünktlich fertig ist.",
+cta1:"Beratung anfragen",cta2:"Leistungen ansehen",f2:"Alle großen deutschen Messeplätze",f3:"Vom ersten Plan bis zur Übergabe",
+cal_g:"Rigging · Abhängelasten",cal_r:"Stahlbau · Statik",cal_f:"Sprinkler · Brandschutz",cal_a:"Standgenehmigung",dim:"m",
+svc_h:"Leistungen",svc_p:"Sechs technische Leistungen – einzeln buchbar oder als Paket von der Planung bis zum Abbau.",
+svc:[["Standanmeldung & Genehmigung","Wir erstellen Standpläne, technische Zeichnungen und Unterlagen, reichen sie bei der technischen Abteilung der Messe ein und begleiten alle Rückfragen bis zur Freigabe.",["Planprüfung nach Technischen Richtlinien","Einreichung und Fristenkontrolle","Kommunikation mit der Messe"]],
+["Statik & Lastberechnung","Standsicherheitsnachweise für Stände, zweigeschossige Stände, Traversen und Abhängungen – inklusive Abstimmung mit Prüfingenieuren.",["Statik für zweigeschossige Stände","Lasten an Abhängepunkten","Prüfung von Bodenlasten"]],
+["Brandschutzplanung","Baustoffklassen, Rettungswege, Feuerlöscher, geschlossene Räume, Deckenflächen und Sprinklerauflagen.",["Baustoffklassen (DIN 4102 B1 / EN 13501-1)","Rettungswege und Ausgänge","Sprinklerplanung unter Obergeschossen und Decken"]],
+["Koordination vor Ort","Begleitung von Auf- und Abbau: Standabnahme, Gewerke sowie Elektro-, Wasser- und Rigging-Services.",["Begleitung der Standabnahme","Abstimmung von Gewerken und Services","Problemlösung im Aufbau"]],
+["Vorschriften & Dokumentation","Deutsche Vorschriften und Messerichtlinien verständlich erklärt, technische Anforderungen übersetzt und komplette Unterlagen für internationale Messebauer.",["Einweisung in deutsche Regeln","Fachübersetzung DE / EN / ZH","Checklisten und Dokumentenpakete"]],
+["Beschaffungsberatung für Technik","Welche Rigging-Teile, Elektroprodukte und zertifizierten Materialien auf deutschen Messen zugelassen sind – und wo man sie bekommt. Wir prüfen Spezifikationen und Nachweise vor Kauf oder Versand.",["Rigging: Drahtseile, Ketten, Schäkel, Kettenzüge","Elektro: CE- / VDE-konforme Kabel, Verteiler, Beleuchtung","Prüfung von Zertifikaten und Prüfberichten"]]],
+aud_h:"Für wen wir arbeiten",
+aud:[["Aussteller","Sie haben einen Standentwurf und eine Frist. Wir prüfen ihn nach den Regeln der Messe, bereiten die Unterlagen vor und sprechen für Sie mit der technischen Abteilung."],["Messebauer","Auch internationale Teams, die zum ersten Mal in Deutschland bauen. Wir überbrücken Vorschriften, Sprache und lokale Abläufe."]],
+proc_h:"So läuft ein Projekt",
+steps:[["Briefing","Senden Sie Hallenplan, Entwurfszeichnungen und Messedaten. Wir bestätigen Umfang, Termine und ein Angebot."],["Prüfung","Wir prüfen den Entwurf nach Technischen Richtlinien und Baurecht und listen notwendige Änderungen auf."],["Berechnen & einreichen","Statik- und Brandschutzunterlagen werden erstellt, eingereicht und bis zur Genehmigung begleitet."],["Bauen & übergeben","Vor Ort koordinieren wir Aufbau, Services und die Abnahme durch die Messe."]],
+reg_h:"Vorschriften, mit denen wir arbeiten",reg_p:"Jede deutsche Messe hat zusätzlich zu Bundes- und Landesrecht eigene Technische Richtlinien. Wir kennen die Unterschiede.",th1:"Regelwerk",th2:"Inhalt",
+std:[["Technische Richtlinien der Messen","Standhöhen, zweigeschossige Stände, Decken, Fristen – je Messegelände."],["MVStättV / VStättVO","Muster- und Landesverordnungen für Versammlungsstätten, inklusive Rettungswege."],["DIN 4102 · DIN EN 13501-1","Brandverhalten von Baustoffen; Standmaterial muss in der Regel mindestens schwer entflammbar sein."],["Eurocodes","Grundlage der Tragwerksplanung für Standbauten, zweigeschossige Stände und Abhängungen."],["DGUV Vorschrift 17/18","Unfallverhütung für Veranstaltungstechnik und Rigging."]],
+area_h:"Einsatzgebiet",area_p:"Messeplätze in ganz Deutschland, unter anderem:",
+con_h:"Erzählen Sie uns von Ihrem Stand",con_p:"Senden Sie die wichtigsten Eckdaten – wir antworten mit einer ersten Einschätzung und einem Angebot.",sample:"Beispiel-Kontaktadresse – durch Ihre eigene ersetzen.",
+l_name:"Name",l_co:"Firma",l_role:"Sie sind",roles:["Aussteller","Messebauer","Agentur / Sonstiges"],l_size:"Standgröße (m²)",l_fair:"Messe und Ort",l_need:"Benötigte Leistungen",l_msg:"Nachricht",
+send:"Anfrage vorbereiten",out_h:"Ihre Anfrage ist fertig",out_p:"Kopieren und senden an",copy:"Text kopieren",copied:"Kopiert",need_name:"Bitte geben Sie Ihren Namen ein.",
+foot:"Technische Beratung für Messestände in Deutschland",priv:"Datenschutz"},
+
+zh:{nav_s:"服务",nav_p:"流程",nav_r:"规范",nav_c:"联系",
+h1:"德国展台技术咨询与技术支持",
+lead:"Messetek 为展商和展台搭建企业提供技术咨询：报馆服务、载荷计算、消防设计和现场施工协调，确保您的展台按时获批、安全落地。",
+cta1:"预约咨询",cta2:"查看服务",f2:"覆盖德国各大展馆",f3:"从方案到交付全程跟进",
+cal_g:"吊点 · 吊挂载荷",cal_r:"钢结构 · 结构计算",cal_f:"喷淋 · 消防",cal_a:"报馆审批",dim:"米",
+svc_h:"服务内容",svc_p:"六项技术服务，可单项委托，也可从设计到撤展整体打包。",
+svc:[["报馆服务","整理并向展馆技术部门提交展台图纸、技术图纸及相关文件，跟进每一条审核意见直至获批。",["对照展馆技术规定预审图纸","提交与截止日期管理","以德语与展馆直接沟通"]],
+["载荷计算咨询","为展台、双层展台、桁架和吊挂荷载提供结构计算与验证，并对接德国审图工程师（Prüfingenieur）。",["双层展台结构计算","吊点与吊挂荷载核算","地面承重核查"]],
+["消防设计咨询","材料防火等级、疏散通道、灭火器配置、封闭空间、顶棚覆盖及喷淋要求。",["材料防火等级（DIN 4102 B1 / EN 13501-1）","疏散通道与出口","双层结构下方及顶棚的喷淋布置"]],
+["现场施工协调","搭建与撤展期间的现场支持：展馆验收、各施工方以及水电、吊点等配套服务。",["陪同展馆验收","施工方与配套服务对接","搭建期间问题处理"]],
+["规范与技术文件","讲解德国法规与展馆规定，翻译技术要求，为海外搭建商准备完整文件包。",["德国规范讲解","中 / 英 / 德技术翻译","检查清单与文件包"]],
+["重要技术物品采购指导","哪些吊挂器材、电气产品和认证材料可以在德国展馆使用，以及去哪里采购。我们在您购买或发货前核对规格与证书。",["吊挂：钢丝绳、链条、卸扣、电动葫芦","电气：符合 CE / VDE 的电缆、配电箱、灯具","核查证书与检测报告"]]],
+aud_h:"服务对象",
+aud:[["展商","您有设计方案和截止日期。我们对照展馆规定审核方案、准备文件，并代您与展馆技术部门沟通。"],["展台搭建商","包括首次在德国搭建的海外团队。我们帮您打通德国法规、语言和本地流程。"]],
+proc_h:"项目流程",
+steps:[["需求沟通","发送展位平面图、设计图纸和展会信息，我们确认服务范围、时间节点并报价。"],["方案审核","对照展馆技术规定和建筑法规审核设计，列出需要修改的内容。"],["计算与报馆","准备结构和消防文件，提交展馆并跟进至获批。"],["搭建与交付","现场协调搭建、配套服务及展馆验收。"]],
+reg_h:"我们遵循的规范",reg_p:"德国每个展馆在联邦和州级法规之上都有各自的技术规定，我们清楚它们之间的差异。",th1:"规范",th2:"内容",
+std:[["展馆技术规定（Technische Richtlinien）","各展馆关于展台限高、双层展台、顶棚、截止日期等的规定。"],["MVStättV / VStättVO","德国集会场所示范条例及各州条例，含疏散通道要求。"],["DIN 4102 · DIN EN 13501-1","建筑材料燃烧性能；展台材料通常至少须达到难燃等级。"],["欧洲规范 Eurocodes","展台结构、双层展台和吊挂荷载的结构设计依据。"],["DGUV Vorschrift 17/18","活动技术与吊挂作业的事故预防规定。"]],
+area_h:"服务区域",area_p:"覆盖德国各地展馆，包括：",
+con_h:"告诉我们您的展台情况",con_p:"发送关键信息，我们将回复初步评估和报价。",sample:"示例联系邮箱，请替换为您自己的地址。",
+l_name:"姓名",l_co:"公司",l_role:"您的身份",roles:["展商","展台搭建商","代理 / 其他"],l_size:"展台面积（m²）",l_fair:"展会与城市",l_need:"所需服务",l_msg:"留言",
+send:"生成咨询内容",out_h:"您的咨询内容已生成",out_p:"复制后发送至",copy:"复制文本",copied:"已复制",need_name:"请填写姓名。",
+foot:"德国展台技术咨询",priv:"隐私政策"}};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const icons=['<path d="M7 5h10l4 4v12H7z M17 5v4h4 M10 14l2.5 2.5L18 11" />','<path d="M4 20h20 M6 20l4-12 4 12 4-12 4 12 M8 14h12" />','<path d="M14 4c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 0 2 1 3 2 3 0-3 0-5 1-7z" />','<path d="M5 22V10l9-5 9 5v12 M10 22v-6h8v6 M14 9v3" />','<path d="M6 5h12a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z M10 10h6 M10 14h6 M10 18h4" />','<path d="M5 10h18l-2 12H7z M10 10V8a4 4 0 0 1 8 0v2 M10 16l3 3 5-5" />'];
+let L="en";
+
+/* isometric drawing: 12 × 10 m double-deck stand */
+const P=(x,y,z)=>[261+(x-y)*19.05,165+(x+y)*11-z*22];
+const pt=a=>a.map(p=>P(...p).map(v=>v.toFixed(1)).join(",")).join(" ");
+const poly=(a,f,s="#fff",w=1.3,o="")=>`<polygon points="${pt(a)}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" ${o}/>`;
+const line=(a,b,s="#fff",w=1.3,o="")=>{const[p,q]=[P(...a),P(...b)];return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${o}/>`};
+const W="rgba(255,255,255,";
+const box=(x0,x1,y0,y1,z0,z1)=>poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],W+".2)")+poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],W+".28)")+poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],W+".38)");
+function draw(){
+  const t=T[L];let s="";
+  for(let i=0;i<=30;i++){const x=-1+i*.5;s+=line([x,-1,0],[x,12,0],W+".07)",1)}
+  for(let j=0;j<=26;j++){const y=-1+j*.5;s+=line([-1,y,0],[14,y,0],W+".07)",1)}
+  /* platform and walls */
+  s+=poly([[12,0,0],[12,10,0],[12,10,.2],[12,0,.2]],W+".18)")+poly([[0,10,0],[12,10,0],[12,10,.2],[0,10,.2]],W+".26)")+poly([[0,0,.2],[12,0,.2],[12,10,.2],[0,10,.2]],W+".07)");
+  s+=poly([[0,0,.2],[0,10,.2],[0,10,3],[0,5,3],[0,5,4.6],[0,0,4.6]],W+".14)");
+  s+=poly([[0,0,.2],[12,0,.2],[12,0,4.6],[0,0,4.6]],W+".2)");
+  s+=poly([[9.9,0,1],[11.6,0,1],[11.6,0,3.8],[9.9,0,3.8]],"#ff4a1c","#ff4a1c",1);
+  /* steel columns and beams */
+  const cols=[[0,0],[4.7,0],[9.4,0],[0,5],[4.7,5],[9.4,5]];
+  for(const c of cols)s+=line([c[0],c[1],.2],[c[0],c[1],2.8],"#fff",3.4);
+  for(const z of [2.8,3])s+=line([0,0,z],[9.4,0,z])+line([9.4,0,z],[9.4,5,z])+line([0,5,z],[9.4,5,z])+line([0,0,z],[0,5,z])+line([4.7,0,z],[4.7,5,z],W+".7)",1);
+  /* sprinkler grid under the upper floor */
+  for(const y of [1.2,2.5,3.8]){s+=line([.6,y,2.55],[8.8,y,2.55],"#ff4a1c",1.6);
+    for(const x of [1.2,3,4.8,6.6,8.4]){const h=P(x,y,2.55);s+=line([x,y,2.5],[x,y,1.95],"#ff4a1c",1.1,'stroke-dasharray="2 3"')+`<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="3.2" fill="#ff4a1c" stroke="#fff" stroke-width=".8"/>`}}
+  s+=line([8.8,1.2,2.55],[8.8,3.8,2.55],"#ff4a1c",2);
+  /* upper floor slab */
+  s+=poly([[0,5,2.8],[9.4,5,2.8],[9.4,5,3.2],[0,5,3.2]],W+".3)")+poly([[9.4,0,2.8],[9.4,5,2.8],[9.4,5,3.2],[9.4,0,3.2]],W+".22)")+poly([[0,0,3.2],[9.4,0,3.2],[9.4,5,3.2],[0,5,3.2]],W+".13)");
+  s+=box(3,5.2,1.6,3,3.2,3.95);
+  /* railings */
+  for(let i=0;i<=6;i++){const x=i*8.2/6;s+=line([x,5,3.2],[x,5,4.25],W+".85)",1.1)}
+  for(let i=0;i<=4;i++){const y=i*1.25;s+=line([9.4,y,3.2],[9.4,y,4.25],W+".85)",1.1)}
+  s+=line([0,5,4.25],[8.2,5,4.25],"#fff",1.6)+line([0,5,3.72],[8.2,5,3.72],W+".6)",1)+line([9.4,0,4.25],[9.4,5,4.25],"#fff",1.6)+line([9.4,0,3.72],[9.4,5,3.72],W+".6)",1);
+  /* stair */
+  const n=11,d=(9.3-5)/n,r=3/n;
+  for(let i=n-1;i>=0;i--){const y0=9.3-i*d,y1=y0-d,z1=.2+(i+1)*r,z0=.2+i*r;
+    s+=poly([[8.2,y0,z0],[9.4,y0,z0],[9.4,y0,z1],[8.2,y0,z1]],W+".3)","#fff",1)+poly([[8.2,y1,z1],[9.4,y1,z1],[9.4,y0,z1],[8.2,y0,z1]],W+".4)","#fff",1)}
+  s+=line([9.4,9.3,1.25],[9.4,5,4.25],"#fff",1.6)+line([8.2,9.3,1.25],[8.2,5,4.25],"#fff",1.6);
+  /* counter, extinguisher, area */
+  s+=box(10.4,11.8,6.8,7.8,.2,1.3);
+  const e=P(.7,9.2,.2);s+=`<rect x="${e[0]-5}" y="${e[1]-24}" width="10" height="24" rx="4" fill="#ff4a1c"/><rect x="${e[0]-3}" y="${e[1]-29}" width="6" height="6" fill="#fff"/>`;
+  const a=P(4.5,8.2,.2);s+=`<text x="${a[0]}" y="${a[1]}" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" opacity=".9">120 m²</text>`;
+  /* hall-hung truss ceiling with chain hoists */
+  const C=[[0,0],[12,0],[12,10],[0,10],[0,0]];
+  for(let k=0;k<4;k++){const[a,b]=[C[k],C[k+1]],n=k%2?10:12;
+    s+=line([a[0],a[1],5.4],[b[0],b[1],5.4])+line([a[0],a[1],5.8],[b[0],b[1],5.8]);
+    for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,x1=a[0]+(b[0]-a[0])*u,y1=a[1]+(b[1]-a[1])*u,x2=a[0]+(b[0]-a[0])*v,y2=a[1]+(b[1]-a[1])*v;
+      s+=line([x1,y1,i%2?5.8:5.4],[x2,y2,i%2?5.4:5.8],W+".8)",1)}}
+  for(const c of [[0,0],[6,0],[12,0],[12,10],[6,10],[0,10]]){s+=line([c[0],c[1],5.8],[c[0],c[1],6.6],W+".85)",1.2,'stroke-dasharray="3 3"');
+    const h=P(c[0],c[1],6.15);s+=`<rect x="${(h[0]-5).toFixed(1)}" y="${(h[1]-7).toFixed(1)}" width="10" height="14" rx="2" fill="#1f3ad6" stroke="#fff" stroke-width="1.3"/>`}
+  for(const m of [[3,10],[12,5],[9,10]]){const p=P(m[0],m[1],5.25),q=P(m[0],m[1],4.5);
+    s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]-6}" stroke="#ff4a1c" stroke-width="2.4"/><path d="M${q[0]-5} ${q[1]-8}L${q[0]} ${q[1]}L${q[0]+5} ${q[1]-8}z" fill="#ff4a1c"/>`}
+  const dim=(p1,p2,lab)=>{const[p,q]=[P(...p1),P(...p2)],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+    return line(p1,p2,W+".85)",1.1)+`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#fff"/><circle cx="${q[0]}" cy="${q[1]}" r="2.5" fill="#fff"/><rect x="${mx-24}" y="${my-10}" width="48" height="20" rx="4" fill="#1f3ad6"/><text x="${mx}" y="${my+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">${lab}</text>`};
+  s+=dim([0,10.9,0],[12,10.9,0],"12 "+t.dim)+dim([12.9,0,0],[12.9,10,0],"10 "+t.dim);
+  const call=(anchor,x,y,lab,red,right)=>{const p=P(...anchor);
+    return `<g class="call" data-x="${x}" data-r="${right?1:0}"><line x1="${p[0]}" y1="${p[1]}" x2="${x}" y2="${y}" stroke="${red?"#ff4a1c":"#fff"}" stroke-width="1.3"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${red?"#ff4a1c":"#fff"}"/><rect y="${y-14}" height="28" rx="14" fill="${red?"#ff4a1c":"#fff"}"/><text y="${y+5}" font-size="14" font-weight="600" fill="${red?"#fff":"#1f3ad6"}">${esc(lab)}</text></g>`};
+  s+=call([12,0,6.15],548,62,t.cal_g,0,1)+call([9.4,5,2.1],548,452,t.cal_r,0,1)+call([1.2,3.8,2.55],12,452,t.cal_f,1,0)+call([0,2.5,3.9],12,40,t.cal_a,0,0);
+  const svg=$("iso");svg.innerHTML=s;
+  for(const g of svg.querySelectorAll(".call")){const tx=g.querySelector("text"),rc=g.querySelector("rect"),w=tx.getComputedTextLength()+28,x=+g.dataset.x,left=g.dataset.r==="1"?x-w:x;
+    rc.setAttribute("x",left);rc.setAttribute("width",w);tx.setAttribute("x",left+14)}
+}
+
+function render(){
+  const t=T[L];document.documentElement.lang=L==="zh"?"zh-CN":L;
+  document.querySelectorAll("[data-i]").forEach(e=>{if(t[e.dataset.i]!=null)e.textContent=t[e.dataset.i]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  $("svc").innerHTML=t.svc.map((s,i)=>`<article class="svc"><div class="ic"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${icons[i]}</svg></div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><ul>${s[2].map(b=>`<li>${esc(b)}</li>`).join("")}</ul></article>`).join("");
+  $("aud").innerHTML=t.aud.map(a=>`<div><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div>`).join("");
+  $("steps").innerHTML=t.steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join("");
+  $("std").innerHTML=t.std.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+  const role=$("f_role").selectedIndex;$("f_role").innerHTML=t.roles.map(r=>`<option>${esc(r)}</option>`).join("");$("f_role").selectedIndex=Math.max(0,role);
+  const chk=[...document.querySelectorAll("#needs input")].map(c=>c.checked);
+  $("needs").innerHTML=t.svc.map((s,i)=>`<label><input type="checkbox" id="n${i}" ${chk[i]?"checked":""}>${esc(s[0])}</label>`).join("");
+  if($("out").classList.contains("on"))build();
+  draw();
+}
+function build(){
+  const t=T[L],v=id=>$(id).value.trim(),needs=t.svc.filter((s,i)=>$("n"+i).checked).map(s=>s[0]);
+  $("txt").textContent=[[t.l_name,v("f_name")],[t.l_co,v("f_co")],[t.l_role,$("f_role").value],[t.l_fair,v("f_fair")],[t.l_size,v("f_size")],[t.l_need,needs.join(", ")],[t.l_msg,v("f_msg")]].filter(r=>r[1]).map(r=>r[0]+": "+r[1]).join("\n");
+}
+$("f").addEventListener("submit",ev=>{ev.preventDefault();const n=$("f_name");
+  if(!n.value.trim()){n.setCustomValidity(T[L].need_name);n.reportValidity();n.setCustomValidity("");return}
+  build();$("out").classList.add("on");$("out").scrollIntoView({block:"nearest"})});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("txt").textContent);$("copy").textContent=T[L].copied}catch(e){const r=document.createRange();r.selectNodeContents($("txt"));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("mt-lang",L)}catch(e){}render()}));
+try{L=localStorage.getItem("mt-lang")||""}catch(e){L=""}
+if(!T[L]){const n=(navigator.language||"en").slice(0,2);L=T[n]?n:"en"}
+render();
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>

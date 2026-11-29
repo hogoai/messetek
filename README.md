@@ -16,7 +16,6 @@ All texts live in the `T` object in the script at the bottom of `index.html`, on
 
 ## Before going live
 
-- Replace the sample address `info@messetek.de` (and remove the "sample address" note) if it is not the real mailbox.
 - Add **Impressum** and **Datenschutzerklärung** pages – required for German websites. The footer currently only shows their names.
 - The contact form does not send anything; it builds a text the visitor copies into an email. Connect a form service if direct sending is wanted.
 
